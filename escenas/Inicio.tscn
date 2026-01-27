@@ -1,0 +1,85 @@
+[gd_scene load_steps=6 format=3 uid="uid://nc57wmefbfqc"]
+
+[ext_resource type="Script" uid="uid://cwyf6e58nx0ew" path="res://escenas/inicio_Codigo.gd" id="1_wq2mj"]
+[ext_resource type="Texture2D" uid="uid://dttvy6xhxlc1j" path="res://Sprites UI/Textura del Titulo juego.png" id="2_ctupd"]
+[ext_resource type="Texture2D" uid="uid://d0pmncj1hs8iv" path="res://Sprites UI/Titulo Jugar.png" id="3_ijnpj"]
+[ext_resource type="Texture2D" uid="uid://c5027rcp3tyop" path="res://Sprites UI/SAlir Juego.png" id="4_nvuqk"]
+[ext_resource type="Texture2D" uid="uid://kt0werah5jsw" path="res://Sprites UI/Titulo del juego.png" id="5_pdrye"]
+
+[node name="Candas" type="Node2D"]
+script = ExtResource("1_wq2mj")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 326)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+offset_left = 15.0
+offset_top = -68.0
+offset_right = 55.0
+offset_bottom = -28.0
+
+[node name="Texture Interfas" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = -327.0
+offset_right = 1320.0
+offset_bottom = 753.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.62943655, 0.60395944)
+texture = ExtResource("2_ctupd")
+stretch_mode = 6
+
+[node name="JUGAR" type="Button" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -119.00003
+offset_top = -44.99997
+offset_right = 1167.0
+offset_bottom = 385.88794
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.19392656, 0.2252002)
+icon = ExtResource("3_ijnpj")
+flat = true
+
+[node name="sALIR" type="Button" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = 94.0
+offset_right = 994.6221
+offset_bottom = 468.60352
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.21267311, 0.24055749)
+icon = ExtResource("4_nvuqk")
+flat = true
+
+[node name="Texture del Titulo" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -470.0
+offset_top = 54.999977
+offset_right = 1450.0
+offset_bottom = 1135.0
+grow_horizontal = 2
+scale = Vector2(0.49887332, 0.19872285)
+size_flags_vertical = 0
+texture = ExtResource("5_pdrye")
+
+[connection signal="pressed" from="CanvasLayer/JUGAR" to="." method="_on_jugar_pressed"]
+[connection signal="pressed" from="CanvasLayer/sALIR" to="." method="_on_s_alir_pressed"]
