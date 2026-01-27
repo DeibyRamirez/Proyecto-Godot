@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://5jjcakifx0d4"]
+
+[ext_resource type="Script" uid="uid://cnb1m023alaem" path="res://escenas/recuerdo.gd" id="1_0nywj"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0nywj"]
+radius = 0.8455324
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0nywj"]
+albedo_color = Color(0, 1, 1, 1)
+
+[node name="Recuerdo" type="Area3D"]
+script = ExtResource("1_0nywj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_0nywj")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="."]
+material = SubResource("StandardMaterial3D_0nywj")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
