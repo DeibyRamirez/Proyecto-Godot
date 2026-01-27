@@ -1,9 +1,10 @@
-[gd_scene load_steps=22 format=3 uid="uid://be5bwtomywtb"]
+[gd_scene load_steps=29 format=3 uid="uid://be5bwtomywtb"]
 
 [ext_resource type="Script" uid="uid://drob1bd5ukjb" path="res://escenas/personaje.gd" id="1_ltgau"]
 [ext_resource type="Texture2D" uid="uid://dv0v7v5dufq44" path="res://assets/luzprieta diagonal- down-Sheet.png" id="2_40a7a"]
 [ext_resource type="Texture2D" uid="uid://cu48rewl1pwi1" path="res://assets/luzprieta diagonal-up-Sheet.png" id="3_bg0f4"]
 [ext_resource type="Texture2D" uid="uid://b166v2fj4siak" path="res://assets/luzprieta-Sheet.png" id="4_jt8tj"]
+[ext_resource type="Texture2D" uid="uid://clt5yi76dc2rr" path="res://assets/luzprieta recogefichas-Sheet.png" id="5_bg0f4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gj0cs"]
 size = Vector2(48, 48)
@@ -68,6 +69,30 @@ region = Rect2(0, 48, 48, 48)
 atlas = ExtResource("4_jt8tj")
 region = Rect2(0, 96, 48, 48)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_jt8tj"]
+atlas = ExtResource("5_bg0f4")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d50j5"]
+atlas = ExtResource("5_bg0f4")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n272d"]
+atlas = ExtResource("5_bg0f4")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_054tp"]
+atlas = ExtResource("5_bg0f4")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pp71u"]
+atlas = ExtResource("5_bg0f4")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2a2te"]
+atlas = ExtResource("5_bg0f4")
+region = Rect2(240, 0, 48, 48)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_d50j5"]
 animations = [{
 "frames": [{
@@ -129,6 +154,29 @@ animations = [{
 "loop": true,
 "name": &"Quieto",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jt8tj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d50j5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n272d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_054tp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pp71u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2a2te")
+}],
+"loop": true,
+"name": &"Recoger",
+"speed": 5.0
 }]
 
 [node name="Personaje" type="CharacterBody2D"]
@@ -141,7 +189,9 @@ shape = SubResource("RectangleShape2D_gj0cs")
 [node name="RayCast2D" type="RayCast2D" parent="."]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
 position = Vector2(24, 24)
 sprite_frames = SubResource("SpriteFrames_d50j5")
-animation = &"Arriba_derecha"
-frame_progress = 0.6347224
+animation = &"Recoger"
+frame = 3
+frame_progress = 0.9817289

@@ -24,6 +24,7 @@ func process_player_input():
 	input_vector = Vector2.ZERO
 	if Input.is_action_pressed("ui_right"):
 		input_vector = Vector2.RIGHT
+		
 	elif Input.is_action_pressed("ui_left"):
 		input_vector = Vector2.LEFT
 	elif Input.is_action_pressed("ui_up"):

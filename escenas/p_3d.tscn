@@ -1,9 +1,10 @@
-[gd_scene load_steps=22 format=3 uid="uid://dsbm5dhsd7rrh"]
+[gd_scene load_steps=29 format=3 uid="uid://dsbm5dhsd7rrh"]
 
 [ext_resource type="Script" uid="uid://bmlpqc7ce8ksy" path="res://escenas/p_3d.gd" id="1_hxt74"]
 [ext_resource type="Texture2D" uid="uid://dv0v7v5dufq44" path="res://assets/luzprieta diagonal- down-Sheet.png" id="2_fa5qc"]
 [ext_resource type="Texture2D" uid="uid://cu48rewl1pwi1" path="res://assets/luzprieta diagonal-up-Sheet.png" id="3_cd4pu"]
 [ext_resource type="Texture2D" uid="uid://b166v2fj4siak" path="res://assets/luzprieta-Sheet.png" id="4_bgvvq"]
+[ext_resource type="Texture2D" uid="uid://clt5yi76dc2rr" path="res://assets/luzprieta recogefichas-Sheet.png" id="5_cd4pu"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_hxt74"]
 radius = 0.1561675
@@ -68,6 +69,30 @@ region = Rect2(0, 48, 48, 48)
 atlas = ExtResource("4_bgvvq")
 region = Rect2(0, 96, 48, 48)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgvvq"]
+atlas = ExtResource("5_cd4pu")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcebl"]
+atlas = ExtResource("5_cd4pu")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3icia"]
+atlas = ExtResource("5_cd4pu")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jcw3h"]
+atlas = ExtResource("5_cd4pu")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kpigw"]
+atlas = ExtResource("5_cd4pu")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5ru8"]
+atlas = ExtResource("5_cd4pu")
+region = Rect2(240, 0, 48, 48)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_bcebl"]
 animations = [{
 "frames": [{
@@ -129,17 +154,42 @@ animations = [{
 "loop": true,
 "name": &"Quieto",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bgvvq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bcebl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3icia")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jcw3h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpigw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5ru8")
+}],
+"loop": true,
+"name": &"Recoger",
+"speed": 5.0
 }]
 
 [node name="p3d" type="CharacterBody3D"]
 script = ExtResource("1_hxt74")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040290356, -0.13813806, 0)
 shape = SubResource("SphereShape3D_hxt74")
 
 [node name="RayCast3D" type="RayCast3D" parent="."]
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(3.4930356, 0, 0, 0, 3.4930356, 0, 0, 0, 1, 0.0067420006, -0.008117795, 0)
 billboard = 2
 sprite_frames = SubResource("SpriteFrames_bcebl")
-animation = &"Abajo_derecha"
+animation = &"Arriba_derecha"
